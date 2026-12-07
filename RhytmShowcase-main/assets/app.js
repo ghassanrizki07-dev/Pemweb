@@ -107,4 +107,19 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       `;
     });
-  });
+
+/* ------------------------------------------------------------------------
+     [BLOK 7] AUTO-FORMAT DURASI LAGU (TEPAT 4 KARAKTER: m:ss)
+     ------------------------------------------------------------------------ */
+  const durationInput = document.getElementById('song-duration');
+  if (durationInput) {
+    durationInput.addEventListener('input', () => {
+      const digits = durationInput.value.replace(/\D/g, '').slice(0, 3);
+      if (digits.length > 1) {
+        durationInput.value = digits[0] + ':' + digits.slice(1);
+      } else {
+        durationInput.value = digits;
+      }
+    });
+  }
+});

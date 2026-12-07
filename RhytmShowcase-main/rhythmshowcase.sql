@@ -57,24 +57,6 @@ CREATE TABLE `songs` (
 INSERT INTO `songs` VALUES (4,1,'Hatsune Miku Dance','sasakure.UK',185,'2:45','Veteran','720+','cover-pink','2026-11-30 02:28:53'),
 (5,2,'Louder','Roselia',190,'2:15','Hard','680+','cover-violet','2026-11-30 02:28:53'),(6,3,'Starry Beat','Poppin\'Party',172,'2:30','Normal','510+','cover-blue','2026-11-30 02:28:53'),(7,1,'Hatsune Miku Dance','sasakure.UK',185,'2:45','Veteran','720+','cover-pink','2026-11-30 02:29:26'),(8,2,'Louder','Roselia',190,'2:15','Hard','680+','cover-violet','2026-11-30 02:29:26'),(9,3,'Starry Beat','Poppin\'Party',172,'2:30','Normal','510+','cover-blue','2026-11-30 02:29:26');
 
-DROP TABLE IF EXISTS `user_reviews`;
-CREATE TABLE `user_reviews` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `song_id` int(11) NOT NULL,
-  `user_id` int(11) NOT NULL,
-  `rating` tinyint(4) NOT NULL CHECK (`rating` between 1 and 5),
-  `content` text NOT NULL,
-  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
-  PRIMARY KEY (`id`),
-  KEY `fk_user_reviews_song` (`song_id`),
-  KEY `fk_user_reviews_user` (`user_id`),
-  CONSTRAINT `fk_user_reviews_song` FOREIGN KEY (`song_id`) REFERENCES `songs` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
-  CONSTRAINT `fk_user_reviews_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
-INSERT INTO `user_reviews` VALUES (2,4,2,5,'Chart-nya penuh kejutan dan bikin nagih.','2026-11-30 02:31:15'),
-(3,7,3,4,'Gila banget lagunya','2026-11-30 19:42:31');
-
 DROP TABLE IF EXISTS `users`;
 CREATE TABLE `users` (
   `id` int(11) NOT NULL AUTO_INCREMENT,

@@ -51,7 +51,7 @@ $latestArticles = $pdo->query("
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RhythmShowcase — Katalog &amp; Review Lagu Rhythm Game</title>
+  <title>RhythmShowcase Katalog &amp; Review Lagu Rhythm Game</title>
   <link rel="stylesheet" href="../assets/base.css?v=3">
   <link rel="stylesheet" href="../assets/user.css?v=6">
 </head>

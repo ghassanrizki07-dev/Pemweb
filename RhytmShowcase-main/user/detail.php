@@ -42,13 +42,11 @@ if (!$song) {
 }
 
 /* ==========================================================================
-   [BLOK 3] PROSES SUBMIT ULASAN KOMUNITAS BARU (POST)
-   Memvalidasi login pengguna, rating (1-5), dan panjang minimal ulasan.
+   [BLOK 3] PROSES SUBMIT ULASAN KOMUNITAS BARU (POST-REDIRECT-GET)
    ========================================================================== */
 $commentError   = '';
-$commentSuccess = '';
+$commentSuccess = isset($_GET['commented']) ? 'Ulasanmu berhasil ditambahkan!' : '';
 
-// Proses kirim ulasan komunitas baru
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_comment'])) {
     if (!isset($_SESSION['user_id'])) {
         header("Location: login.php");
@@ -64,12 +62,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_comment'])) {
         $rating = 5;
     }
 
-    if (mb_strlen($content) < 10) {
-        $commentError = 'Ulasan minimal 10 karakter.';
+    if ($content === '') {
+        $commentError = 'Ulasan tidak boleh kosong.';
     } else {
         $ins = $pdo->prepare("INSERT INTO song_comments (song_id, user_id, rating, content) VALUES (?, ?, ?, ?)");
         $ins->execute([$songId, $_SESSION['user_id'], $rating, $content]);
-        $commentSuccess = 'Ulasanmu berhasil ditambahkan!';
+
+        // Redirect agar tidak mengirim ulang data saat halaman di-refresh
+        header("Location: detail.php?id=" . $songId . "&commented=1#ulasan");
+        exit;
     }
 }
 
@@ -101,12 +102,10 @@ $comments = $stmtCom->fetchAll();
 
 // Pecah baris kelebihan & kekurangan
 $prosList = $adminReview && trim($adminReview['pros']) !== ''
-    ? array_filter(array_map('trim', explode("
-", $adminReview['pros'])))
+    ? array_filter(array_map('trim', explode("\n", $adminReview['pros'])))
     : [];
 $consList = $adminReview && trim($adminReview['cons']) !== ''
-    ? array_filter(array_map('trim', explode("
-", $adminReview['cons'])))
+    ? array_filter(array_map('trim', explode("\n", $adminReview['cons'])))
     : [];
 ?>
 <!doctype html>
@@ -316,8 +315,8 @@ $consList = $adminReview && trim($adminReview['cons']) !== ''
                 <option value="1">★☆☆☆☆ (1/5)</option>
               </select>
 
-              <label for="comment" style="display:block; font-size:10px; margin-bottom:4px;">Ulasan (minimal 10 karakter)</label>
-              <textarea id="comment" name="comment" rows="3" minlength="10" required placeholder="Tulis pendapatmu tentang chart lagu ini..." style="width:100%; padding:8px; font-size:11px; margin-bottom:8px;"></textarea>
+              <label for="comment" style="display:block; font-size:10px; margin-bottom:4px;">Ulasan</label>
+              <textarea id="comment" name="comment" rows="3" required placeholder="Tulis pendapatmu tentang chart lagu ini..." style="width:100%; padding:8px; font-size:11px; margin-bottom:8px;"></textarea>
 
               <button class="button button-primary full-button" type="submit" name="submit_comment">Kirim Ulasan</button>
             </form>

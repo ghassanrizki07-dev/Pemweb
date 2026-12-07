@@ -3,6 +3,8 @@
    [BLOK 1] PROTEKSI ADMIN & PROSES DESTROY SESI SAAT KONFIRMASI LOGOUT
    ========================================================================== */
 require_once '../config/database.php';
+require_once '../includes/auth.php';
+requireAdmin();
 
 if (!isset($_SESSION['user_id']) || ($_SESSION['role'] ?? '') !== 'admin') {
     header("Location: login.php");

@@ -31,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $error = 'Email sudah terdaftar. Silakan masuk.';
         } else {
             $hash = password_hash($password, PASSWORD_DEFAULT);
-            $ins  = $pdo->prepare("INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, 'user')");
+            $ins  = $pdo->prepare("INSERT INTO users (name, email, password_hash, role) VALUES (?, ?, ?, 'user')");
             $ins->execute([$name, $email, $hash]);
 
             $_SESSION['user_id']   = $pdo->lastInsertId();
@@ -49,7 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Daftar Akun — RhythmShowcase</title>
+  <title>Daftar Akun RhythmShowcase</title>
   <link rel="stylesheet" href="../assets/base.css?v=3">
   <link rel="stylesheet" href="../assets/user.css?v=5">
 </head>

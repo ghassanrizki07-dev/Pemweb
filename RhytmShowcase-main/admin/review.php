@@ -3,6 +3,8 @@
    [BLOK 1] PROTEKSI ADMIN & PENGAMBILAN DATA REVIEW SAAT MODE EDIT
    ========================================================================== */
 require_once '../config/database.php';
+require_once '../includes/auth.php';
+requireAdmin();
 
 if (!isset($_SESSION['user_id']) || ($_SESSION['role'] ?? '') !== 'admin') {
     header("Location: login.php");
@@ -142,7 +144,6 @@ $songs = $pdo->query("
       <a href="dashboard.php"><span>▦</span> Dashboard</a>
       <a class="selected" href="review.php"><span>♫</span> Review Lagu</a>
       <a href="games.php"><span>◈</span> Game &amp; Lagu</a>
-      <a href="settings.php"><span>⚙</span> Pengaturan</a>
     </nav>
     <div class="admin-user"><span class="avatar">A</span><div><strong><?= e($_SESSION['user_name']) ?></strong><small>Administrator</small></div></div>
     <a class="logout-link" href="logout-warning.php">↪ <span>Logout</span></a>
@@ -162,8 +163,8 @@ $songs = $pdo->query("
         </div>
         <div class="button-row">
           <button class="button button-secondary" type="submit" name="status" value="draft">Simpan Draft</button>
-          <?php if ($review): ?>
-            <button class="button button-primary" type="submit" name="status" value="<?= e($review['status']) ?>">Edit</button>
+          <?php if ($review && $review['status'] === 'published'): ?>
+            <button class="button button-primary" type="submit" name="status" value="published">Simpan Perubahan</button>
           <?php else: ?>
             <button class="button button-primary" type="submit" name="status" value="published">Publikasikan →</button>
           <?php endif; ?>

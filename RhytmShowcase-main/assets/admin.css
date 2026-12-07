@@ -457,7 +457,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   [BLOK 7] MANAJEMEN GAME & PENGATURAN ADMIN
+   [BLOK 7] MANAJEMEN GAME & LAGU ADMIN
    -------------------------------------------------------------------------- */
 .game-admin-grid {
   display: grid;
@@ -513,93 +513,6 @@
 
 .add-game-card p {
   font-size: 9px;
-}
-
-.settings-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(220px, 0.75fr);
-  gap: 12px;
-}
-
-.settings-grid > .info-card {
-  padding: 14px;
-}
-
-.settings-grid h2 {
-  font-size: 11px;
-}
-
-.settings-grid > .info-card > label:not(.switch-row) {
-  display: block;
-  margin: 12px 0 5px;
-  color: #b8c7d6;
-  font-size: 9px;
-}
-
-.settings-grid input:not([type="checkbox"]) {
-  width: 100%;
-  height: 34px;
-  padding: 0 10px;
-  font-size: 9px;
-}
-
-.switch-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin: 13px 0;
-  color: #aebdcb;
-  font-size: 9px;
-}
-
-.switch-row input {
-  width: 28px;
-  height: 16px;
-  flex: 0 0 28px;
-  margin: 0;
-  appearance: none;
-  border: 1px solid #43566b;
-  border-radius: 999px;
-  background: #2a3a4c;
-  cursor: pointer;
-  transition: background 0.15s ease;
-}
-
-.switch-row input::before {
-  display: block;
-  width: 10px;
-  height: 10px;
-  margin: 2px;
-  border-radius: 50%;
-  background: #b8c5d1;
-  content: "";
-  transition: transform 0.15s ease;
-}
-
-.switch-row input:checked {
-  border-color: var(--cyan);
-  background: var(--cyan-dark);
-}
-
-.switch-row input:checked::before {
-  transform: translateX(12px);
-  background: #ffffff;
-}
-
-.settings-grid .button {
-  min-height: 30px;
-}
-
-.settings-submit {
-  display: grid;
-  justify-items: end;
-  align-content: center;
-  gap: 8px;
-}
-
-.settings-submit small {
-  text-align: right;
 }
 
 /* --------------------------------------------------------------------------
@@ -888,7 +801,7 @@
   }
 
   .admin-sidebar nav {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 4px;
   }
 
@@ -944,19 +857,6 @@
   .game-admin-card .button {
     grid-column: 2;
     justify-self: start;
-  }
-
-  .settings-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .settings-submit {
-    grid-column: 1;
-    justify-items: stretch;
-  }
-
-  .settings-submit small {
-    text-align: left;
   }
 
   .form-grid:nth-of-type(3) {
